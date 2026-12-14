@@ -20,4 +20,5 @@ jobs:
           PRIMARY_TYPE: ${{ secrets.PRIMARY_TYPE }}
           PRIMARY_CONTENT: ${{ secrets.PRIMARY_CONTENT }}
           PAGES_TARGET: ${{ secrets.PAGES_TARGET }}
+        run: pwd && ls -la
         run: python3 fail.py
