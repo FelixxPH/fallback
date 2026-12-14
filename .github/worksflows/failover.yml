@@ -1,0 +1,23 @@
+name: Failover Check
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run fail.py
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+          CF_RECORD_ID: ${{ secrets.CF_RECORD_ID }}
+          DOMAIN_NAME: "lixlabs.id"
+          HEALTHCHECK_URL: "https://health.lixlabs.id"
+          PRIMARY_TYPE: "CNAME"
+          PRIMARY_CONTENT: "tunnel-id-kamu.cfargotunnel.com"
+          PAGES_TARGET: "maintenance-kamu.pages.dev"
+        run: python3 fail.py
