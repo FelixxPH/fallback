@@ -15,9 +15,9 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
           CF_RECORD_ID: ${{ secrets.CF_RECORD_ID }}
-          DOMAIN_NAME: "lixlabs.id"
-          HEALTHCHECK_URL: "https://health.lixlabs.id"
-          PRIMARY_TYPE: "CNAME"
-          PRIMARY_CONTENT: "tunnel-id-kamu.cfargotunnel.com"
-          PAGES_TARGET: "maintenance-kamu.pages.dev"
+          DOMAIN_NAME: ${{ secrets.DOMAIN_NAME }}
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+          PRIMARY_TYPE: ${{ secrets.PRIMARY_TYPE }}
+          PRIMARY_CONTENT: ${{ secrets.PRIMARY_CONTENT }}
+          PAGES_TARGET: ${{ secrets.PAGES_TARGET }}
         run: python3 fail.py
